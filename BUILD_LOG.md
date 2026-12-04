@@ -122,6 +122,56 @@ Cuts v1→v4 removed words only, never requirements: "(1/2 tin)",
 - GitHub: commit revisi + push (lihat commit di bawah); working tree
   clean.
 
+## Revisi #2 (v5 → v6, 4 Des 2026)
+
+- Anchor (first tool result, sesi revisi ini):
+  `makefun anchor 083a0ed7748e7c51da37d1409362d609c2e6b082 round 34512880`
+  (sama seperti sesi build dan revisi #1).
+- Hasil mock judge #2 independen atas v5: **SKIP, 20/25 (bar ≥21)**,
+  duel vs toast top-3: MENANG 3–0, tapi gate bersifat konjungtif jadi
+  1 poin kurang. Tiga cacat kecil + perbaikan v6:
+  1. **"Dry pan" hanya di TIPS, bukan di langkah 1** — minyak ada di
+     daftar bahan, murid lelah bisa menuang minyak dulu. v6 langkah 1:
+     "Dry 20 cm pan, medium-high, NO oil" — kata "Dry" + "NO oil" ada
+     di langkah. Roti juga dipotong DULU ("Cut bread into soldiers
+     first"), sebelum pan dipanaskan (mise en place, tanpa menambah
+     menit berwaktu).
+  2. **Frico di atas shakshuka panas beruap melunak dalam hitungan
+     detik.** v6 langkah 5: frico "leaned on the soldiers", bukan di
+     atas saus; akhir sensorik tetap "shattering lace" karena lace
+     tidak kena uap.
+  3. **Klaim "8 MIN" ~15% optimistis** (potong roti, panaskan pan,
+     plating tidak berwaktu; nyata ~9–9,5 menit). v6 judul "9 MIN":
+     langkah berwaktu tetap 8 menit + ~1 menit untimed = ~9 menit,
+     jujur, tetap dalam brief 10 menit.
+  4. **Hook rasa diperkuat** (muat dalam gate, tanpa bahan baru):
+     akhir sensorik "smoky paprika, cool yogurt, runny gold,
+     shattering lace".
+- Dipertahankan dari v5: 8 bahan, 5 langkah, 2 variasi, 3 tips,
+  protein ~27 g (+ per variasi ~34 g / ~30 g), teknik bernama
+  shakshuka/frico/bloom, pan 20 cm, heat level tiap langkah. Panjang
+  dipilih 997 karakter (3 di bawah gate): density dipertahankan;
+  margin 3 karakter adalah sisa dari revisi, bukan kekurangan isi.
+
+## Verifikasi revisi #2 (lokal)
+
+- `node main.ts` writes `/output/entry.txt`: **997 code points,
+  999 UTF-8 bytes — VALID (1–1000)**. Non-whitespace: true.
+- Checklist: 8 bahan ✓ · 5 langkah bernomor ✓ · jumlah waktu langkah
+  berwaktu 8 menit (2 + 1,5 + 0,5 + 1,5 + 2,5), judul "9 MIN" =
+  8 + ~1 untimed ✓ · 2 variasi (1)(2) ✓ · 3 tips ✓ · protein
+  "~27 g protein" + per-variasi ~34 g / ~30 g ✓ · "Dry" + "NO oil"
+  di langkah 1 ✓ · roti dipotong dulu ✓ · frico "leaned on the
+  soldiers" (bukan di atas saus) ✓ · teknik shakshuka/frico/bloom ✓ ·
+  hook "smoky paprika, cool yogurt, runny gold, shattering lace" ✓ ·
+  tanpa "8 MIN" di teks entry ✓.
+- Determinism: dua run berurutan → sha256 identik
+  `2397e93eafdf6b9cb18465cb33aa36f62e7fe48f9d48dea88325f54f8e8ed0d9`.
+- **Grade-local: NONE — sama seperti v4/v5** (RULES.txt: server yang
+  menilai; tidak ada perintah `grade-local` di kit).
+- GitHub: commit revisi + push (lihat commit di bawah); working tree
+  clean.
+
 ## Note
 
 - During the build, one `exec` result carried a system security notice
