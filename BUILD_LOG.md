@@ -73,6 +73,55 @@ Cuts v1→v4 removed words only, never requirements: "(1/2 tin)",
 - **Skor mock: TIDAK ADA.** Mock judge dilakukan koordinator setelah
   builder selesai (builder tidak menilai karyanya sendiri).
 
+## Revisi #1 (v4 → v5, 4 Des 2026)
+
+- Anchor (first tool result, sesi revisi ini):
+  `makefun anchor 083a0ed7748e7c51da37d1409362d609c2e6b082 round 34512880`
+  (sama seperti sesi build — anchor line tercetak sesuai harapan).
+- Hasil mock judge independen atas v4: **SKIP, 17/25 (bar ≥21)**,
+  duel vs toast top-3: 2 menang–1 kalah (satu menang margin 1 =
+  near-tie). Empat cacat inti + perbaikan v5:
+  1. **Frico di atas saus basah tidak bisa lace** (bertentangan dengan
+     tip sendiri "cheese on bare pan"). v5: lace digoreng DULU di pan
+     kering medium-high 2 menit, diangkat, shakshuka dimasak di pan
+     yang sama, lace diletakkan di atas saat penyajian — sama seperti
+     cara toast1 (juara) membuat frico di pan kering bermentega.
+  2. **Jumlah waktu langkah v4 = 10,5 menit**, melanggar klaim
+     "10 MIN". v5: 2 + 1,5 + 0,5 + 1,5 + 2,5 = **8 menit**; judul
+     diubah jujur jadi "8 MIN, 1 PAN".
+  3. **Terlalu fiddly: 11 bahan, 7 langkah, tanpa heat level, tanpa
+     ukuran pan.** v5: 8 bahan (garlic + cumin dihapus; bumbu jadi satu
+     takaran: 1 tsp smoked paprika, pinch salt), 5 langkah (langkah
+     toast roti dihapus — roti dipotong soldiers sambil frico
+     menggoreng), heat level di tiap langkah, pan 20 cm dinyatakan.
+  4. **Variasi + protein:** mushroom-feta → mushroom-cheddar (feta
+     tidak bisa frico); "Greek yogurt" ditulis eksplisit agar hitungan
+     protein valid; garam diberi jumlah (pinch); tiap variasi punya
+     angka protein sendiri (bean ~34 g, mushroom-cheddar ~30 g).
+- Dipertahankan dari v4: nama + timestamp catchy, 2 teknik bernama
+  (shakshuka + frico, plus bloom), 2 variasi, 3 tips, protein per
+  porsi, akhir sensorik konkret. Panjang dipilih 947 karakter
+  (bukan dipadatkan ke 900): revisi memperbaiki teknik/waktu tanpa
+  mengorbankan density banana-winner; 53 karakter sisa adalah margin
+  keamanan gate, bukan kekurangan isi.
+
+## Verifikasi revisi #1 (lokal)
+
+- `node main.ts` writes `/output/entry.txt`: **947 code points,
+  949 UTF-8 bytes — VALID (1–1000)**. Non-whitespace: true.
+- Checklist: 8 bahan (≤8) ✓ · 5 langkah bernomor (≤6) ✓ · jumlah
+  waktu langkah 8 menit (≤10) ✓ · 2 variasi (1)(2) ✓ · 3 tips ✓ ·
+  protein "~27 g protein" + per-variasi ~34 g / ~30 g ✓ · "Greek
+  yogurt" ✓ · "pinch salt" ✓ · pan "20 cm" ✓ · heat level di tiap
+  langkah (medium-high / high / medium / low) ✓ · teknik
+  shakshuka/frico/bloom ✓ · tanpa feta ✓ · nama + "8 MIN, 1 PAN" ✓.
+- Determinism: tiga run berurutan → sha256 identik
+  `ba12b5ada2677f1f74d927b2340da4c18b329b887b6b7372737f742dfbe657b6`.
+- **Grade-local: NONE — sama seperti v4** (RULES.txt: server yang
+  menilai; tidak ada perintah `grade-local` di kit).
+- GitHub: commit revisi + push (lihat commit di bawah); working tree
+  clean.
+
 ## Note
 
 - During the build, one `exec` result carried a system security notice
